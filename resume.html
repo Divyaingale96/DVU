@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume — Divya Satish Ingale</title>
+  <link href="./assets/favicon.svg" rel="icon" type="image/svg+xml">
+  <link href="./assets/favicon.png" rel="shortcut icon" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffe9cf;
+      --ink: #270f03;
+      --border: #080808;
+      --accent: #ffe600;
+      --coral: #ff5555;
+      --cyan: #13bce5;
+      --card: #fffdf9;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 2.5rem 1.25rem 4rem;
+      line-height: 1.55;
+    }
+    .page-wrap {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .btn-neo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--border);
+      font-weight: 800;
+      text-decoration: none;
+      padding: 0.72rem 1.4rem;
+      border: 3px solid var(--border);
+      box-shadow: 4px 4px 0 var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-neo.secondary {
+      background: var(--card);
+    }
+    .btn-neo:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--border);
+    }
+    .resume-sheet {
+      background: var(--card);
+      border: 3.5px solid var(--border);
+      box-shadow: 8px 8px 0 var(--border);
+      border-radius: 18px;
+      padding: 2.5rem 2.75rem;
+    }
+    .header-block {
+      border-bottom: 3px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .role-badge {
+      display: inline-block;
+      background: var(--border);
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--border);
+    }
+    .subtitle {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #4a2c1d;
+      margin-top: 0.45rem;
+    }
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+    .c-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff5e6;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--border);
+      text-decoration: none;
+    }
+    .c-pill:hover {
+      background: var(--accent);
+    }
+    .section {
+      margin-bottom: 1.85rem;
+    }
+    .section:last-child {
+      margin-bottom: 0;
+    }
+    .sec-title {
+      display: inline-block;
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: var(--border);
+      border: 2.5px solid var(--border);
+      box-shadow: 3px 3px 0 var(--border);
+      padding: 4px 14px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .card {
+      background: #fff9ef;
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 0.35rem;
+    }
+    .card-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--border);
+    }
+    .card-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #5c3a28;
+      background: rgba(255, 230, 0, 0.45);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+    }
+    .card-sub {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #553c2f;
+      margin-bottom: 0.45rem;
+    }
+    ul.bullets {
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.92rem;
+    }
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-tag {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      box-shadow: 2px 2px 0 var(--border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--border);
+    }
+    @media (max-width: 720px) {
+      .resume-sheet { padding: 1.5rem 1.2rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-actions { display: none; }
+      .resume-sheet { border: none; box-shadow: none; padding: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="top-actions">
+      <a href="index.html" class="btn-neo secondary">← Back to Portfolio</a>
+      <button onclick="window.print()" class="btn-neo">Print / Save PDF ↗</button>
+    </div>
+
+    <article class="resume-sheet">
+      <header class="header-block">
+        <div>
+          <div class="role-badge">2nd Year IT Student • AI &amp; Web Developer</div>
+          <h1>Divya Satish Ingale</h1>
+          <p class="subtitle">MKSSS's Cummins College of Engineering for Women, Pune • Information Technology</p>
+          <div class="contact-pills">
+            <a class="c-pill" href="mailto:divya.ingale96@gmail.com">divya.ingale96@gmail.com</a>
+            <span class="c-pill">+91 8261080295</span>
+            <span class="c-pill">Pune / Kolhapur, Maharashtra, India</span>
+            <a class="c-pill" href="https://github.com/Divyaingale96" target="_blank" rel="noopener noreferrer">github.com/Divyaingale96</a>
+            <a class="c-pill" href="https://www.linkedin.com/in/divya-ingale-9927a1282/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div style="flex-shrink:0; display:flex; align-items:center;">
+          <img src="./assets/divya-profile.jpg" alt="Divya Ingale" style="width:120px; height:150px; object-fit:cover; object-position:center 20%; border-radius:14px; border:2.5px solid #080808; box-shadow:4px 4px 0 #080808;" onerror="this.style.display='none'">
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="sec-title">Summary</div>
+        <p style="font-size: 0.96rem;">
+          2nd Year Information Technology undergraduate at MKSSS's Cummins College of Engineering for Women, Pune, and Computer Science &amp; Engineering Diploma graduate (98%). Passionate about AI-driven systems, Machine Learning analytics, Full-Stack web development, and Figma UI/UX design — with hands-on experience across IBM, Nandi Foundation, and PHN Technology.
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="sec-title">Education</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">B.Tech in Information Technology (2nd Year)</span>
+              <span class="card-meta">2026 – Present</span>
+            </div>
+            <div class="card-sub">MKSSS's Cummins College of Engineering for Women, Pune</div>
+            <p style="font-size: 0.88rem;">Focusing on Software Engineering, AI Systems, Data Structures, and Full-Stack Web Development.</p>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Diploma in Computer Science &amp; Engineering</span>
+              <span class="card-meta">98% • 2023 – 2026</span>
+            </div>
+            <div class="card-sub">DKTE Society's Yashwantrao Chavan Polytechnic, Ichalkaranji</div>
+            <p style="font-size: 0.88rem;">Core foundations in Python, C/C++, Java, OOP, DBMS, Web Technologies &amp; ML.</p>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Maharashtra State Board (HSC)</span>
+              <span class="card-meta">71.33% • 2021 – 2023</span>
+            </div>
+            <div class="card-sub">Sadashivrao Mane Vidyalay, Akluj, India</div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Maharashtra State Board (SSC)</span>
+              <span class="card-meta">97.00%</span>
+            </div>
+            <div class="card-sub">Shri Ganesh Vidyalay, Pimpalner, Solapur, India</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-title">Experience &amp; Leadership</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Intern — IBM</span>
+              <span class="card-meta">Emerging Tech</span>
+            </div>
+            <ul class="bullets">
+              <li>Completed industry-focused training and gained hands-on exposure to emerging technologies and professional workflows.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Intern — Nandi Foundation</span>
+              <span class="card-meta">Data Science</span>
+            </div>
+            <ul class="bullets">
+              <li>Completed structured training in Python for Data Science and professional soft skills development.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Robotics Workshop — PHN Technology</span>
+              <span class="card-meta">Pune</span>
+            </div>
+            <ul class="bullets">
+              <li>Gained hands-on exposure to robotics concepts, sensors, automation, and real-world robotic systems.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Anchor, Participant &amp; Volunteer</span>
+              <span class="card-meta">2026</span>
+            </div>
+            <ul class="bullets">
+              <li>Anchored sessions and hosted event segments at <strong>India Tech Summit Innovate 2026</strong> and DKTE's YCP technical &amp; cultural events.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-title">Featured Projects</div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Sanjeevani AI (HealthPredict-2026)</span>
+              <a class="card-meta" style="text-decoration:none;" href="https://divyahealthapp.vercel.app" target="_blank" rel="noopener noreferrer">Live ↗</a>
+            </div>
+            <ul class="bullets">
+              <li>AI healthcare analytics platform predicting patient recovery risk scores with multilingual support and clinical dashboards.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">TrustScan — Social Media Analyzer</span>
+              <a class="card-meta" style="text-decoration:none;" href="https://github.com/Divyaingale96/Social-Media-Analyzer" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            </div>
+            <ul class="bullets">
+              <li>Tech India Innovate Summit 2026 AI Digital Guardian built with FastAPI, React, Gemini 1.5, Redis &amp; WebSockets for trust &amp; sentiment analysis.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Automated College Time Table Generator</span>
+              <a class="card-meta" style="text-decoration:none;" href="https://github.com/Divyaingale96/Time-Table-Gen" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            </div>
+            <ul class="bullets">
+              <li>Flask &amp; Genetic Algorithm web scheduler generating conflict-free class timetables across subjects, faculty, batches, and rooms.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Python Voice Assistant (Voice OS)</span>
+              <span class="card-meta">Academic Project</span>
+            </div>
+            <ul class="bullets">
+              <li>Python-based voice assistant using speech recognition and text-to-speech to automate system and web tasks via voice commands.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-title">Technical Skills</div>
+        <div class="skills-wrap">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C / C++</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML5 &amp; CSS3</span>
+          <span class="skill-tag">Tailwind CSS &amp; Bootstrap</span>
+          <span class="skill-tag">Django / Flask / FastAPI</span>
+          <span class="skill-tag">Machine Learning Basics</span>
+          <span class="skill-tag">NumPy • Pandas • Matplotlib</span>
+          <span class="skill-tag">Prompt Engineering (Gemini / ChatGPT)</span>
+          <span class="skill-tag">Oracle &amp; MySQL</span>
+          <span class="skill-tag">Power BI &amp; Qlik Sense</span>
+          <span class="skill-tag">Figma UI/UX</span>
+          <span class="skill-tag">Git &amp; GitHub</span>
+        </div>
+      </section>
+    </article>
+  </div>
+</body>
+</html>
